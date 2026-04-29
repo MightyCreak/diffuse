@@ -98,7 +98,7 @@ class DiffuseApplication(Gtk.Application):
             'label',
             ord('L'),
             GLib.OptionFlags.NONE,
-            GLib.OptionArg.STRING,
+            GLib.OptionArg.STRING_ARRAY,
             _('Display <label> instead of the file name'),
             'label',
         )
@@ -323,7 +323,7 @@ also retrieve revisions of files from several VCSs for comparison and merging.''
             diff_window.prefs.setBool('align_ignore_whitespace', True)
             diff_window.preferences_updated()
         if 'label' in options:
-            labels.append(options['label'])
+            labels.extend(options['label'])
         if 'line' in options:
             try:
                 opts['line'] = int(options['line'])
