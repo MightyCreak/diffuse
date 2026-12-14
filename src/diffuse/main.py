@@ -381,5 +381,8 @@ def main(version: str, sysconfigdir: str) -> int:
     """The application's entry point."""
     constants.VERSION = version
 
+    GLib.set_prgname(constants.APP_ID)
+    Gtk.Window.set_default_icon_name(constants.APP_ID)
+
     app = DiffuseApplication(sysconfigdir)
     return app.run(sys.argv)
