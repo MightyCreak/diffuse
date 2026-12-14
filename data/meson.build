@@ -30,7 +30,7 @@ if build_machine.system() == 'linux'
     output: 'io.github.mightycreak.Diffuse.appdata.xml',
     po_dir: '../po',
     install: true,
-    install_dir: join_paths(get_option('datadir'), 'appdata')
+    install_dir: join_paths(get_option('datadir'), 'metainfo')
   )
 
   appstreamcli = find_program('appstreamcli', required: false)
