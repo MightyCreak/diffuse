@@ -694,7 +694,7 @@ class DiffuseWindow(Gtk.ApplicationWindow):
         }
 
         # window state signals
-        self.connect('configure-event', self.configure_cb)
+        self.connect('size-allocate', self.size_allocate_cb)
         self.connect('window-state-event', self.window_state_cb)
 
         # search history is application wide
@@ -979,12 +979,14 @@ class DiffuseWindow(Gtk.ApplicationWindow):
                     page.open_file(f, True)
 
     # record the window's position and size
-    def configure_cb(self, widget: Gtk.Widget, event: Gdk.EventConfigure) -> None:
+    def size_allocate_cb(self, widget: Gtk.Widget, allocation: Gdk.Rectangle) -> None:
         # read the state directly instead of using window_maximized as the order
-        # of configure/window_state events is undefined
-        if (widget.get_window().get_state() & Gdk.WindowState.MAXIMIZED) == 0:
-            self.int_state['window_width'] = event.width
-            self.int_state['window_height'] = event.height
+        # of size_allocate/window_state events is undefined
+        gdk_window = self.get_window()
+        if gdk_window is not None and (gdk_window.get_state() & Gdk.WindowState.MAXIMIZED) == 0:
+            width, height = self.get_size()
+            self.int_state['window_width'] = width
+            self.int_state['window_height'] = height
 
     # record the window's maximized state
     def window_state_cb(self, widget: Gtk.Widget, event: Gdk.EventWindowState) -> None:
